@@ -1,0 +1,47 @@
+{
+  "generated": "2026-12-16T21:15:31",
+  "notes": [
+    "Favorita and Walmart are processed separately - never combined.",
+    "Favorita oil prices: daily spine + forward-fill (documented estimate).",
+    "Favorita holidays: aggregated to one row per date (6 raw types -> flags).",
+    "Walmart features: 'NA' strings -> null, markdowns/CPI/unemployment -> double.",
+    "No separate weather JSON/JSONL file exists - weather marked pending/optional;",
+    "Walmart external features come from features.csv."
+  ],
+  "favorita": {
+    "raw_train_rows": 3000888,
+    "transactions_dup_keys": 0,
+    "merged_rows": 3000888,
+    "nulls_after_merge": {
+      "sales": 0,
+      "onpromotion": 0,
+      "transactions": 245784,
+      "dcoilwtico": 0,
+      "city": 0,
+      "state": 0,
+      "type": 0,
+      "cluster": 0
+    },
+    "distinct_date_store_family": 3000888
+  },
+  "walmart": {
+    "raw_train_rows": 421570,
+    "train_dup_keys": 0,
+    "merged_rows": 421570,
+    "nulls_after_merge": {
+      "Weekly_Sales": 0,
+      "Temperature": 0,
+      "Fuel_Price": 0,
+      "CPI": 0,
+      "Unemployment": 0,
+      "MarkDown1": 270889,
+      "MarkDown2": 310322,
+      "MarkDown3": 284479,
+      "MarkDown4": 286603,
+      "MarkDown5": 270138,
+      "Type": 0,
+      "Size": 0
+    },
+    "distinct_store_dept_date": 421570
+  }
+}
