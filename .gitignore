@@ -1,0 +1,5 @@
+favorita/train.csv
+models/favorita_phase2_extratrees.joblib
+models/walmart_phase2_extratrees.joblib
+__pycache__/
+*.pyc

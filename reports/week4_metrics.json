@@ -1,0 +1,244 @@
+{
+  "run_timestamp": "2026-12-30 05:04:00.471322",
+  "versions": {
+    "python": "3.13.3",
+    "pandas": "2.2.3",
+    "numpy": "2.2.5",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.1",
+    "joblib": "1.5.0"
+  },
+  "config": {
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "random_state": 42,
+    "hgb_max_train_rows": 300000,
+    "split_method": "chronological unique-date quantiles, no shuffle"
+  },
+  "datasets": {
+    "favorita": {
+      "entity_columns": [
+        "store_nbr",
+        "family"
+      ],
+      "grain": "daily",
+      "split": {
+        "n_unique_dates": 1684,
+        "train_end": "2016-03-26",
+        "val_end": "2016-12-04",
+        "test_start": "2016-12-05",
+        "test_end": "2017-08-15",
+        "method": "chronological unique-date quantiles 70/15/15, no shuffling"
+      },
+      "n_rows_total": 3000888,
+      "n_rows_usable": 2950992,
+      "rows_dropped_warmup": 49896,
+      "feature_columns": [
+        "day_of_week",
+        "month",
+        "day",
+        "is_weekend",
+        "onpromotion",
+        "is_holiday",
+        "holiday_count",
+        "is_event",
+        "is_transferred",
+        "cluster",
+        "store_type_code",
+        "dcoilwtico",
+        "transactions",
+        "transactions_missing",
+        "fav_lag1",
+        "fav_lag7",
+        "fav_lag14",
+        "fav_roll7",
+        "fav_roll28"
+      ],
+      "results": {
+        "persistence": {
+          "val": {
+            "mae": 120.33682816707167,
+            "rmse": 613.7884542778859,
+            "n": 450846,
+            "rmsle": 0.5959540028302007
+          },
+          "test": {
+            "mae": 136.7576561400964,
+            "rmse": 532.4234113475881,
+            "n": 450846,
+            "rmsle": 0.7020993220956936
+          }
+        },
+        "seasonal_naive": {
+          "val": {
+            "mae": 87.84103440527187,
+            "rmse": 563.9958387664303,
+            "n": 450846,
+            "rmsle": 0.5821731389837695
+          },
+          "test": {
+            "mae": 104.8653261060586,
+            "rmse": 448.560786832212,
+            "n": 450846,
+            "rmsle": 0.7193365772957961
+          }
+        },
+        "ridge": {
+          "val": {
+            "mae": 86.71913607829427,
+            "rmse": 449.4803533441386,
+            "n": 450846,
+            "rmsle": 1.2461366147764024
+          },
+          "test": {
+            "mae": 103.12457133675807,
+            "rmse": 360.0762314485707,
+            "n": 450846,
+            "rmsle": 1.2565409616403878
+          }
+        },
+        "hgb": {
+          "val": {
+            "mae": 62.626570823707894,
+            "rmse": 389.0125390348943,
+            "n": 450846,
+            "rmsle": 0.6627770339482298
+          },
+          "test": {
+            "mae": 76.35917770874975,
+            "rmse": 291.8376495104736,
+            "n": 450846,
+            "rmsle": 0.7084192331520373
+          }
+        }
+      }
+    },
+    "walmart": {
+      "entity_columns": [
+        "Store",
+        "Dept"
+      ],
+      "grain": "weekly",
+      "split": {
+        "n_unique_dates": 143,
+        "train_end": "2011-12-30",
+        "val_end": "2012-05-25",
+        "test_start": "2012-06-01",
+        "test_end": "2012-10-26",
+        "method": "chronological unique-date quantiles 70/15/15, no shuffling"
+      },
+      "n_rows_total": 421570,
+      "n_rows_usable": 379820,
+      "rows_dropped_warmup": 41750,
+      "feature_columns": [
+        "week_of_year",
+        "month",
+        "IsHoliday",
+        "store_type_code",
+        "Size",
+        "Temperature",
+        "Fuel_Price",
+        "CPI",
+        "Unemployment",
+        "has_markdown",
+        "MarkDown1",
+        "MarkDown2",
+        "MarkDown3",
+        "MarkDown4",
+        "MarkDown5",
+        "wal_lag1",
+        "wal_lag4",
+        "wal_lag8",
+        "wal_lag52",
+        "wal_roll4",
+        "wal_roll13",
+        "wal_roll52"
+      ],
+      "results": {
+        "persistence": {
+          "val": {
+            "mae": 1911.1431903909138,
+            "rmse": 4385.563472216966,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1545.331443256072,
+            "rmse": 3481.3262681004717,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "seasonal_naive": {
+          "val": {
+            "mae": 1992.8027722117351,
+            "rmse": 4649.070440569929,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1722.0205651276044,
+            "rmse": 3594.8883213888935,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "ridge": {
+          "val": {
+            "mae": 2335.2160044305247,
+            "rmse": 4277.116615805853,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1639.0615726659541,
+            "rmse": 3169.3258730925495,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "hgb": {
+          "val": {
+            "mae": 1563.8449360018758,
+            "rmse": 3416.3361604746506,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1295.7302842622767,
+            "rmse": 2700.8395511187678,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "No weather JSON/JSONL source exists; weather features omitted.",
+    "Stock-on-hand unavailable; inventory constraints not modelled.",
+    "Favorita dcoilwtico is a forward/backward-filled external estimate.",
+    "Favorita transactions has 245,784 nulls -> -1 sentinel + indicator.",
+    "Walmart MarkDown1-5 structural nulls -> 0 fill + has_markdown flag.",
+    "Walmart Weekly_Sales contains negative values; RMSLE reported as null where negatives occur.",
+    "HistGradientBoosting trained on a uniform subsample when the training set exceeds the row cap (see per-dataset notes).",
+    "Walmart wal_lag52 falls back to wal_lag4 where <52wk history; wal_roll52 uses min_periods=13 (partial windows, past-only).",
+    "High-cardinality IDs (store_nbr, Dept, city/state) excluded from features; entity fixed effects deferred to a later phase."
+  ]
+}

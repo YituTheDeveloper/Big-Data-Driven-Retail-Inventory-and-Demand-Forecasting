@@ -1,0 +1,46 @@
+
+=== FAVORITA BI EXPORT ===
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\favorita\fav_daily_sales.csv  (1,684 rows)
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\favorita\fav_sales_by_store.csv  (54 rows)
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\favorita\fav_sales_by_family.csv  (33 rows)
+  wrote fav_holiday_summary.csv, fav_promotion_summary.csv
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\favorita\fav_monthly_sales.csv  (56 rows)
+
+=== WALMART BI EXPORT ===
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\walmart\wal_weekly_sales.csv  (143 rows)
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\walmart\wal_sales_by_store.csv  (45 rows)
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\walmart\wal_sales_by_dept.csv  (81 rows)
+  wrote wal_holiday_summary.csv, wal_markdown_summary.csv
+  wrote C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\bi_ready\walmart\wal_monthly_sales.csv  (33 rows)
+
+##############################################################################
+WEEK 3 - BI DRAFT NOTES (Dashboard v1)
+##############################################################################
+BI-ready CSV files were exported to output/bi_ready/{favorita,walmart}/.
+All numbers below were computed from the real cleaned datasets.
+
+FINDINGS (from reports/week3_eda_summary.txt):
+- Favorita: ~1.07B total sales, 2013-01-01 -> 2017-08-15.
+  Best month 2016-12; promotions average ~3x non-promo sales;
+  Sunday is the strongest day; store #44 leads, #52 trails.
+- Walmart: ~6.74B total weekly sales, 2010-02-05 -> 2012-10-26.
+  Holiday weeks average higher sales; markdown weeks exist only
+  from mid-2011; Dept 92 leads, external features correlate weakly.
+
+SUGGESTED DASHBOARD v1 LAYOUT (Power BI):
+Page 1 - Executive KPIs:
+  * KPI cards: Total Sales, Avg Daily/Weekly Sales, # Stores, Date range
+  * Line chart: sales trend over time (daily for Favorita, weekly for Walmart)
+  * Bar chart: sales by store (top 15)
+  * Bar chart: sales by family (Favorita) / department (Walmart)
+Page 2 - Drivers:
+  * Holiday vs non-holiday comparison (bar)
+  * Promotion / markdown summary
+  * Favorita: oil price vs sales scatter; Walmart: markdown level vs sales
+Slicers/filters: store, family/department, month, holiday flag.
+
+LIMITATIONS:
+- Walmart markdowns are missing (null) before mid-2011 by design.
+- Favorita transactions cover only part of stores/dates.
+- Favorita oil price is a forward-filled estimate on a daily spine.
+- These are SALES/demand data, not actual stock-on-hand inventory.

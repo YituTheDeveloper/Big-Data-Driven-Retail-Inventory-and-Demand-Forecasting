@@ -1,0 +1,125 @@
+Week 5 - Machine Learning Model Phase 2 - Summary Report
+========================================================================
+Week 5 - ML Model Phase 2
+Run timestamp: 2026-12-30 11:12:31.004950
+Versions: {"python": "3.13.3", "pandas": "2.2.3", "numpy": "2.2.5", "scikit-learn": "1.6.1", "matplotlib": "3.10.1", "joblib": "1.5.0"}
+Phase 1 artifacts preserved untouched (scripts/06, models/* non-phase2, reports/week4_*, output/ml_charts/*).
+NOTE: no weather JSON/JSONL source exists; weather features remain omitted. Stock-on-hand unavailable - not claimed.
+NOTE: Walmart RMSLE stays n/a (negative Weekly_Sales rows).
+
+########################################################################
+FAVORITA PHASE 2
+########################################################################
+  train: 2,099,196 rows | 2013-01-01 -> 2016-03-26
+  val  :   450,846 rows | 2016-03-27 -> 2016-12-04
+  test :   450,846 rows | 2016-12-05 -> 2017-08-15
+  split identical to Phase 1 (70/15/15 chronological, no shuffle)
+  rows dropped for Phase-1-feature warm-up NaN: 49,896 (1.66%)
+  entity features added (train-only, smoothed k=20): ['ent_y_mean', 'ent_y_std', 'ent_count', 'ent_onpromotion_rate']
+  usable rows -> train 2,049,300 | val 450,846 | test 450,846; features 23
+
+  Baselines (unchanged from Phase 1):
+    persistence     val : MAE=      120.34 RMSE=      613.79 RMSLE=0.5959540028302007
+    persistence     test: MAE=      136.76 RMSE=      532.42 RMSLE=0.7020993220956936
+    seasonal_naive  val : MAE=       87.84 RMSE=      564.00 RMSLE=0.5821731389837695
+    seasonal_naive  test: MAE=      104.87 RMSE=      448.56 RMSLE=0.7193365772957961
+
+  Ridge alpha tuning (val MAE):
+    alpha=0.1    val MAE=       86.95 RMSE=      448.86
+    alpha=1.0    val MAE=       86.95 RMSE=      448.86
+    alpha=10.0   val MAE=       86.95 RMSE=      448.86
+    alpha=100.0  val MAE=       86.96 RMSE=      448.83
+    -> selected alpha=0.1
+    ridge   val : MAE=       86.95 RMSE=      448.86 RMSLE=1.2735422891453618
+    ridge   test: MAE=      102.47 RMSE=      358.93 RMSLE=1.2597195009955482
+
+  HistGB tuning (600,000-row budget, val MAE):
+    hgb_balanced       val MAE=       59.70 RMSE=      384.01 (21.3s)
+    hgb_deep           val MAE=       57.88 RMSE=      383.07 (23.0s)
+    hgb_regularized    val MAE=       62.15 RMSE=      385.70 (20.7s)
+    -> selected hgb_deep
+    hgb     val : MAE=       57.88 RMSE=      383.07 RMSLE=0.606717996310115
+    hgb     test: MAE=       73.43 RMSE=      288.48 RMSLE=0.6512867655980911
+
+  HistGB loss='absolute_error' (same budget):
+    hgb_l1  val : MAE=       62.31 RMSE=      407.50 RMSLE=0.4372365814619549
+    hgb_l1  test: MAE=       78.73 RMSE=      343.63 RMSLE=0.49070468757297386
+    fit in 32.8s
+
+  ExtraTreesRegressor (n=150, subsample cap 200,000):
+    fit in 13.1s on 200,000 rows
+    et      val : MAE=       61.62 RMSE=      396.98 RMSLE=0.5034184054515307
+    et      test: MAE=       76.37 RMSE=      326.25 RMSLE=0.5207908864625852
+
+  TimeSeriesSplit(4) on training window (entity stats recomputed per fold):
+    fold 0: train=409,860 val=409,860 | ridge MAE=67.73 RMSE=290.74 | hgb MAE=53.44 RMSE=289.62
+    fold 1: train=819,720 val=409,860 | ridge MAE=69.54 RMSE=271.11 | hgb MAE=45.93 RMSE=224.24
+    fold 2: train=1,229,580 val=409,860 | ridge MAE=76.15 RMSE=260.80 | hgb MAE=68.70 RMSE=287.37
+    fold 3: train=1,639,440 val=409,860 | ridge MAE=90.22 RMSE=325.85 | hgb MAE=63.93 RMSE=284.95
+    ridge CV: MAE=75.91+-8.84 RMSE=287.12+-24.81
+    hgb CV: MAE=58.00+-8.89 RMSE=271.55+-27.36
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\favorita_phase2_ridge.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\favorita_phase2_hgb.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\favorita_phase2_hgb_l1.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\favorita_phase2_extratrees.joblib
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts_phase2\favorita_phase2_actual_vs_pred.png
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts_phase2\favorita_phase2_comparison.png
+
+########################################################################
+WALMART PHASE 2
+########################################################################
+  train:   294,132 rows | 2010-02-05 -> 2011-12-30
+  val  :    62,357 rows | 2012-01-06 -> 2012-05-25
+  test :    65,081 rows | 2012-06-01 -> 2012-10-26
+  split identical to Phase 1 (70/15/15 chronological, no shuffle)
+  rows dropped for Phase-1-feature warm-up NaN: 41,750 (9.90%)
+  entity features added (train-only, smoothed k=20): ['ent_y_mean', 'ent_y_std', 'ent_count', 'ent_IsHoliday_rate']
+  usable rows -> train 252,949 | val 61,983 | test 64,888; features 26
+
+  Baselines (unchanged from Phase 1):
+    persistence     val : MAE=    1,911.14 RMSE=    4,385.56 RMSLE=None
+    persistence     test: MAE=    1,545.33 RMSE=    3,481.33 RMSLE=None
+    seasonal_naive  val : MAE=    1,992.80 RMSE=    4,649.07 RMSLE=None
+    seasonal_naive  test: MAE=    1,722.02 RMSE=    3,594.89 RMSLE=None
+
+  Ridge alpha tuning (val MAE):
+    alpha=0.1    val MAE=    2,455.73 RMSE=    4,522.50
+    alpha=1.0    val MAE=    2,455.46 RMSE=    4,522.07
+    alpha=10.0   val MAE=    2,452.82 RMSE=    4,517.84
+    alpha=100.0  val MAE=    2,428.36 RMSE=    4,478.74
+    -> selected alpha=100.0
+    ridge   val : MAE=    2,428.36 RMSE=    4,478.74 RMSLE=None
+    ridge   test: MAE=    1,929.80 RMSE=    3,667.08 RMSLE=None
+
+  HistGB tuning (600,000-row budget, val MAE):
+    hgb_balanced       val MAE=    1,517.07 RMSE=    3,326.59 (7.0s)
+    hgb_deep           val MAE=    1,498.10 RMSE=    3,303.89 (8.9s)
+    hgb_regularized    val MAE=    1,561.99 RMSE=    3,432.29 (7.1s)
+    -> selected hgb_deep
+    hgb     val : MAE=    1,498.10 RMSE=    3,303.89 RMSLE=None
+    hgb     test: MAE=    1,290.24 RMSE=    2,732.99 RMSLE=None
+
+  HistGB loss='absolute_error' (same budget):
+    hgb_l1  val : MAE=    1,500.89 RMSE=    3,417.73 RMSLE=None
+    hgb_l1  test: MAE=    1,296.48 RMSE=    2,772.46 RMSLE=None
+    fit in 15.4s
+
+  ExtraTreesRegressor (n=150, subsample cap 200,000):
+    fit in 16.9s on 200,000 rows
+    et      val : MAE=    1,692.52 RMSE=    3,650.24 RMSLE=None
+    et      test: MAE=    1,437.61 RMSE=    2,986.69 RMSLE=None
+
+  TimeSeriesSplit(4) on training window (entity stats recomputed per fold):
+    fold 0: train=50,593 val=50,589 | ridge MAE=3,385.04 RMSE=11,178.42 | hgb MAE=3,263.77 RMSE=11,440.09
+    fold 1: train=101,182 val=50,589 | ridge MAE=3,155.73 RMSE=6,524.94 | hgb MAE=1,950.68 RMSE=4,282.84
+    fold 2: train=151,771 val=50,589 | ridge MAE=1,843.46 RMSE=3,381.29 | hgb MAE=1,332.93 RMSE=2,745.22
+    fold 3: train=202,360 val=50,589 | ridge MAE=2,808.91 RMSE=7,855.52 | hgb MAE=2,031.92 RMSE=5,810.78
+    ridge CV: MAE=2,798.28+-588.19 RMSE=7,235.04+-2,796.91
+    hgb CV: MAE=2,144.82+-700.30 RMSE=6,069.73+-3,284.55
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\walmart_phase2_ridge.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\walmart_phase2_hgb.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\walmart_phase2_hgb_l1.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\walmart_phase2_extratrees.joblib
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts_phase2\walmart_phase2_actual_vs_pred.png
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts_phase2\walmart_phase2_comparison.png
+wrote C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\reports\week5_metrics.json

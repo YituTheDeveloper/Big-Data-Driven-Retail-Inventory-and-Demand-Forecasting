@@ -1,0 +1,255 @@
+##############################################################################
+WEEK 2 - DATA PROFILING REPORT
+Generated : 2026-12-16T19:42:38
+Datasets  : favorita (grocery sales) and walmart (store sales) - kept SEPARATE
+##############################################################################
+
+##############################################################################
+DATASET: FAVORITA
+##############################################################################
+==============================================================================
+FILE       : favorita/train.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/favorita/train.csv  (HDFS)
+COLUMNS    : 6
+    id                     IntegerType()
+    date                   DateType()
+    store_nbr              IntegerType()
+    family                 StringType()
+    sales                  DoubleType()
+    onpromotion            IntegerType()
+ROW COUNT  : 3,000,888
+    NULLS  none
+DUPLICATE ROWS : 0
+DATE RANGE (date): 2013-01-01  ->  2017-08-15
+SAMPLE ROWS (5):
+     id       date  store_nbr     family  sales  onpromotion
+      0 2013-01-01          1 AUTOMOTIVE    0.0            0
+      1 2013-01-01          1  BABY CARE    0.0            0
+      2 2013-01-01          1     BEAUTY    0.0            0
+      3 2013-01-01          1  BEVERAGES    0.0            0
+      4 2013-01-01          1      BOOKS    0.0            0
+
+==============================================================================
+FILE       : favorita/test.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/favorita/test.csv  (HDFS)
+COLUMNS    : 5
+    id                     IntegerType()
+    date                   DateType()
+    store_nbr              IntegerType()
+    family                 StringType()
+    onpromotion            IntegerType()
+ROW COUNT  : 28,512
+    NULLS  none
+DUPLICATE ROWS : 0
+DATE RANGE (date): 2017-08-16  ->  2017-08-31
+SAMPLE ROWS (5):
+         id       date  store_nbr     family  onpromotion
+    3000888 2017-08-16          1 AUTOMOTIVE            0
+    3000889 2017-08-16          1  BABY CARE            0
+    3000890 2017-08-16          1     BEAUTY            2
+    3000891 2017-08-16          1  BEVERAGES           20
+    3000892 2017-08-16          1      BOOKS            0
+
+==============================================================================
+FILE       : favorita/stores.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/favorita/stores.csv  (HDFS)
+COLUMNS    : 5
+    store_nbr              IntegerType()
+    city                   StringType()
+    state                  StringType()
+    type                   StringType()
+    cluster                IntegerType()
+ROW COUNT  : 54
+    NULLS  none
+DUPLICATE ROWS : 0
+SAMPLE ROWS (5):
+     store_nbr          city                          state type  cluster
+             1         Quito                      Pichincha    D       13
+             2         Quito                      Pichincha    D       13
+             3         Quito                      Pichincha    D        8
+             4         Quito                      Pichincha    D        9
+             5 Santo Domingo Santo Domingo de los Tsachilas    D        4
+
+==============================================================================
+FILE       : favorita/oil.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/favorita/oil.csv  (HDFS)
+COLUMNS    : 2
+    date                   DateType()
+    dcoilwtico             DoubleType()
+ROW COUNT  : 1,218
+    NULLS  dcoilwtico             43
+DUPLICATE ROWS : 0
+DATE RANGE (date): 2013-01-01  ->  2017-08-31
+SAMPLE ROWS (5):
+          date  dcoilwtico
+    2013-01-01         NaN
+    2013-01-02       93.14
+    2013-01-03       92.97
+    2013-01-04       93.12
+    2013-01-07       93.20
+
+==============================================================================
+FILE       : favorita/holidays_events.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/favorita/holidays_events.csv  (HDFS)
+COLUMNS    : 6
+    date                   DateType()
+    type                   StringType()
+    locale                 StringType()
+    locale_name            StringType()
+    description            StringType()
+    transferred            BooleanType()
+ROW COUNT  : 350
+    NULLS  none
+DUPLICATE ROWS : 0
+DATE RANGE (date): 2012-03-02  ->  2017-12-26
+SAMPLE ROWS (5):
+          date    type   locale locale_name                   description  transferred
+    2012-03-02 Holiday    Local       Manta            Fundacion de Manta        False
+    2012-04-01 Holiday Regional    Cotopaxi Provincializacion de Cotopaxi        False
+    2012-04-12 Holiday    Local      Cuenca           Fundacion de Cuenca        False
+    2012-04-14 Holiday    Local    Libertad     Cantonizacion de Libertad        False
+    2012-04-21 Holiday    Local    Riobamba     Cantonizacion de Riobamba        False
+
+==============================================================================
+FILE       : favorita/transactions.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/favorita/transactions.csv  (HDFS)
+COLUMNS    : 3
+    date                   DateType()
+    store_nbr              IntegerType()
+    transactions           IntegerType()
+ROW COUNT  : 83,488
+    NULLS  none
+DUPLICATE ROWS : 0
+DATE RANGE (date): 2013-01-01  ->  2017-08-15
+SAMPLE ROWS (5):
+          date  store_nbr  transactions
+    2013-01-01         25           770
+    2013-01-02          1          2111
+    2013-01-02          2          2358
+    2013-01-02          3          3487
+    2013-01-02          4          1922
+
+==============================================================================
+FILE       : favorita/sample_submission.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/favorita/sample_submission.csv  (HDFS)
+COLUMNS    : 2
+    id                     IntegerType()
+    sales                  DoubleType()
+ROW COUNT  : 28,512
+    NULLS  none
+DUPLICATE ROWS : 0
+SAMPLE ROWS (5):
+         id  sales
+    3000888    0.0
+    3000889    0.0
+    3000890    0.0
+    3000891    0.0
+    3000892    0.0
+
+
+##############################################################################
+DATASET: WALMART
+##############################################################################
+==============================================================================
+FILE       : walmart/train.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/walmart/train.csv  (HDFS)
+COLUMNS    : 5
+    Store                  IntegerType()
+    Dept                   IntegerType()
+    Date                   DateType()
+    Weekly_Sales           DoubleType()
+    IsHoliday              BooleanType()
+ROW COUNT  : 421,570
+    NULLS  none
+DUPLICATE ROWS : 0
+DATE RANGE (Date): 2010-02-05  ->  2012-10-26
+SAMPLE ROWS (5):
+     Store  Dept       Date  Weekly_Sales  IsHoliday
+         1     1 2010-02-05      24924.50      False
+         1     1 2010-02-12      46039.49       True
+         1     1 2010-02-19      41595.55      False
+         1     1 2010-02-26      19403.54      False
+         1     1 2010-03-05      21827.90      False
+
+==============================================================================
+FILE       : walmart/test.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/walmart/test.csv  (HDFS)
+COLUMNS    : 4
+    Store                  IntegerType()
+    Dept                   IntegerType()
+    Date                   DateType()
+    IsHoliday              BooleanType()
+ROW COUNT  : 115,064
+    NULLS  none
+DUPLICATE ROWS : 0
+DATE RANGE (Date): 2012-11-02  ->  2013-07-26
+SAMPLE ROWS (5):
+     Store  Dept       Date  IsHoliday
+         1     1 2012-11-02      False
+         1     1 2012-11-09      False
+         1     1 2012-11-16      False
+         1     1 2012-11-23       True
+         1     1 2012-11-30      False
+
+==============================================================================
+FILE       : walmart/stores.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/walmart/stores.csv  (HDFS)
+COLUMNS    : 3
+    Store                  IntegerType()
+    Type                   StringType()
+    Size                   IntegerType()
+ROW COUNT  : 45
+    NULLS  none
+DUPLICATE ROWS : 0
+SAMPLE ROWS (5):
+     Store Type   Size
+         1    A 151315
+         2    A 202307
+         3    B  37392
+         4    A 205863
+         5    B  34875
+
+==============================================================================
+FILE       : walmart/features.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/walmart/features.csv  (HDFS)
+COLUMNS    : 12
+    Store                  IntegerType()
+    Date                   DateType()
+    Temperature            DoubleType()
+    Fuel_Price             DoubleType()
+    MarkDown1              StringType()
+    MarkDown2              StringType()
+    MarkDown3              StringType()
+    MarkDown4              StringType()
+    MarkDown5              StringType()
+    CPI                    StringType()
+    Unemployment           StringType()
+    IsHoliday              BooleanType()
+ROW COUNT  : 8,190
+    NULLS  none
+DUPLICATE ROWS : 0
+DATE RANGE (Date): 2010-02-05  ->  2013-07-26
+SAMPLE ROWS (5):
+     Store       Date  Temperature  Fuel_Price MarkDown1 MarkDown2 MarkDown3 MarkDown4 MarkDown5         CPI Unemployment  IsHoliday
+         1 2010-02-05        42.31       2.572        NA        NA        NA        NA        NA 211.0963582        8.106      False
+         1 2010-02-12        38.51       2.548        NA        NA        NA        NA        NA 211.2421698        8.106       True
+         1 2010-02-19        39.93       2.514        NA        NA        NA        NA        NA 211.2891429        8.106      False
+         1 2010-02-26        46.63       2.561        NA        NA        NA        NA        NA 211.3196429        8.106      False
+         1 2010-03-05        46.50       2.625        NA        NA        NA        NA        NA 211.3501429        8.106      False
+
+==============================================================================
+FILE       : walmart/sampleSubmission.csv
+PATH USED  : hdfs://localhost:9000/retail_project/raw/walmart/sampleSubmission.csv  (HDFS)
+COLUMNS    : 2
+    Id                     StringType()
+    Weekly_Sales           IntegerType()
+ROW COUNT  : 115,064
+    NULLS  none
+DUPLICATE ROWS : 0
+SAMPLE ROWS (5):
+                Id  Weekly_Sales
+    1_1_2012-11-02             0
+    1_1_2012-11-09             0
+    1_1_2012-11-16             0
+    1_1_2012-11-23             0
+    1_1_2012-11-30             0

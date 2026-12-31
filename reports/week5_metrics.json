@@ -1,0 +1,880 @@
+{
+  "run_timestamp": "2026-12-30 11:18:53.368229",
+  "versions": {
+    "python": "3.13.3",
+    "pandas": "2.2.3",
+    "numpy": "2.2.5",
+    "scikit-learn": "1.6.1",
+    "matplotlib": "3.10.1",
+    "joblib": "1.5.0"
+  },
+  "runtime_seconds": 382.4,
+  "config": {
+    "split": "chronological 70/15/15 unique-date (same as Phase 1)",
+    "random_state": 42,
+    "hgb_budget_rows": 600000,
+    "extratrees_max_train_rows": 200000,
+    "entity_smoothing_k": 20,
+    "timeseries_split_folds": 4
+  },
+  "datasets": {
+    "favorita": {
+      "grain": "daily",
+      "split": {
+        "n_unique_dates": 1684,
+        "train_end": "2016-03-26",
+        "val_end": "2016-12-04",
+        "test_start": "2016-12-05",
+        "test_end": "2017-08-15",
+        "method": "chronological unique-date quantiles 70/15/15, no shuffling"
+      },
+      "n_rows_total": 3000888,
+      "n_rows_usable": 2950992,
+      "rows_dropped_warmup": 49896,
+      "feature_columns": [
+        "day_of_week",
+        "month",
+        "day",
+        "is_weekend",
+        "onpromotion",
+        "is_holiday",
+        "holiday_count",
+        "is_event",
+        "is_transferred",
+        "cluster",
+        "store_type_code",
+        "dcoilwtico",
+        "transactions",
+        "transactions_missing",
+        "fav_lag1",
+        "fav_lag7",
+        "fav_lag14",
+        "fav_roll7",
+        "fav_roll28",
+        "ent_y_mean",
+        "ent_y_std",
+        "ent_count",
+        "ent_onpromotion_rate"
+      ],
+      "entity_features": [
+        "ent_y_mean",
+        "ent_y_std",
+        "ent_count",
+        "ent_onpromotion_rate"
+      ],
+      "ridge_alpha_selection": {
+        "best": 0.1,
+        "all": {
+          "0.1": {
+            "val": {
+              "mae": 86.95405785456465,
+              "rmse": 448.8613843176023,
+              "n": 450846,
+              "rmsle": 1.2735422891453618
+            }
+          },
+          "1.0": {
+            "val": {
+              "mae": 86.95413957166866,
+              "rmse": 448.8610482619932,
+              "n": 450846,
+              "rmsle": 1.2735442564207182
+            }
+          },
+          "10.0": {
+            "val": {
+              "mae": 86.95492636169016,
+              "rmse": 448.8579290267117,
+              "n": 450846,
+              "rmsle": 1.2735616196698645
+            }
+          },
+          "100.0": {
+            "val": {
+              "mae": 86.96281073483932,
+              "rmse": 448.8267619414125,
+              "n": 450846,
+              "rmsle": 1.2737349555065294
+            }
+          }
+        }
+      },
+      "hgb_config_selection": {
+        "best": "hgb_deep",
+        "all": {
+          "hgb_balanced": {
+            "val": {
+              "mae": 59.70444743451182,
+              "rmse": 384.0058647221415,
+              "n": 450846,
+              "rmsle": 0.6739801737290328
+            },
+            "fit_seconds": 21.3
+          },
+          "hgb_deep": {
+            "val": {
+              "mae": 57.87595257492494,
+              "rmse": 383.0738289591459,
+              "n": 450846,
+              "rmsle": 0.606717996310115
+            },
+            "fit_seconds": 23.0
+          },
+          "hgb_regularized": {
+            "val": {
+              "mae": 62.1453654761045,
+              "rmse": 385.69662291457934,
+              "n": 450846,
+              "rmsle": 0.7148052200527482
+            },
+            "fit_seconds": 20.7
+          }
+        }
+      },
+      "timeseries_cv": {
+        "ridge": {
+          "mae_mean": 75.9103293993409,
+          "mae_std": 8.836943587209694,
+          "rmse_mean": 287.123131818077,
+          "rmse_std": 24.809108095433103,
+          "folds": [
+            {
+              "mae": 67.73197798829547,
+              "rmse": 290.74040980601904,
+              "n": 409860,
+              "rmsle": 1.465762148016065
+            },
+            {
+              "mae": 69.53776379404248,
+              "rmse": 271.10881349152595,
+              "n": 409860,
+              "rmsle": 1.349637242723457
+            },
+            {
+              "mae": 76.14992724056304,
+              "rmse": 260.79796076176234,
+              "n": 409860,
+              "rmsle": 1.7638727887616539
+            },
+            {
+              "mae": 90.22164857446262,
+              "rmse": 325.8453432130006,
+              "n": 409860,
+              "rmsle": 1.3146303453170316
+            }
+          ]
+        },
+        "hgb": {
+          "mae_mean": 58.00044593108667,
+          "mae_std": 8.891229078364423,
+          "rmse_mean": 271.54691915794353,
+          "rmse_std": 27.360446531010087,
+          "folds": [
+            {
+              "mae": 53.44116001443109,
+              "rmse": 289.62102781043626,
+              "n": 409860,
+              "rmsle": 0.7828785850246834
+            },
+            {
+              "mae": 45.92818566596392,
+              "rmse": 224.24375494984187,
+              "n": 409860,
+              "rmsle": 0.6458094144763971
+            },
+            {
+              "mae": 68.7021253402147,
+              "rmse": 287.3748194028552,
+              "n": 409860,
+              "rmsle": 0.8302428972959874
+            },
+            {
+              "mae": 63.93031270373695,
+              "rmse": 284.9480744686408,
+              "n": 409860,
+              "rmsle": 0.6644963479712248
+            }
+          ]
+        }
+      },
+      "results": {
+        "persistence": {
+          "val": {
+            "mae": 120.33682816707167,
+            "rmse": 613.7884542778859,
+            "n": 450846,
+            "rmsle": 0.5959540028302007
+          },
+          "test": {
+            "mae": 136.7576561400964,
+            "rmse": 532.4234113475881,
+            "n": 450846,
+            "rmsle": 0.7020993220956936
+          }
+        },
+        "seasonal_naive": {
+          "val": {
+            "mae": 87.84103440527187,
+            "rmse": 563.9958387664303,
+            "n": 450846,
+            "rmsle": 0.5821731389837695
+          },
+          "test": {
+            "mae": 104.8653261060586,
+            "rmse": 448.560786832212,
+            "n": 450846,
+            "rmsle": 0.7193365772957961
+          }
+        },
+        "ridge": {
+          "val": {
+            "mae": 86.95405785456465,
+            "rmse": 448.8613843176023,
+            "n": 450846,
+            "rmsle": 1.2735422891453618
+          },
+          "test": {
+            "mae": 102.46606860985175,
+            "rmse": 358.93153618557466,
+            "n": 450846,
+            "rmsle": 1.2597195009955482
+          }
+        },
+        "hgb": {
+          "val": {
+            "mae": 57.87595257492494,
+            "rmse": 383.0738289591459,
+            "n": 450846,
+            "rmsle": 0.606717996310115
+          },
+          "test": {
+            "mae": 73.43379182466296,
+            "rmse": 288.48267711043803,
+            "n": 450846,
+            "rmsle": 0.6512867655980911
+          }
+        },
+        "hgb_l1": {
+          "val": {
+            "mae": 62.313604264922574,
+            "rmse": 407.4985784869314,
+            "n": 450846,
+            "rmsle": 0.4372365814619549
+          },
+          "test": {
+            "mae": 78.73496924128393,
+            "rmse": 343.62687418609516,
+            "n": 450846,
+            "rmsle": 0.49070468757297386
+          }
+        },
+        "extratrees": {
+          "val": {
+            "mae": 61.62260099084865,
+            "rmse": 396.9758661572235,
+            "n": 450846,
+            "rmsle": 0.5034184054515307
+          },
+          "test": {
+            "mae": 76.37145366778846,
+            "rmse": 326.2547966362793,
+            "n": 450846,
+            "rmsle": 0.5207908864625852
+          }
+        }
+      }
+    },
+    "walmart": {
+      "grain": "weekly",
+      "split": {
+        "n_unique_dates": 143,
+        "train_end": "2011-12-30",
+        "val_end": "2012-05-25",
+        "test_start": "2012-06-01",
+        "test_end": "2012-10-26",
+        "method": "chronological unique-date quantiles 70/15/15, no shuffling"
+      },
+      "n_rows_total": 421570,
+      "n_rows_usable": 379820,
+      "rows_dropped_warmup": 41750,
+      "feature_columns": [
+        "week_of_year",
+        "month",
+        "IsHoliday",
+        "store_type_code",
+        "Size",
+        "Temperature",
+        "Fuel_Price",
+        "CPI",
+        "Unemployment",
+        "has_markdown",
+        "MarkDown1",
+        "MarkDown2",
+        "MarkDown3",
+        "MarkDown4",
+        "MarkDown5",
+        "wal_lag1",
+        "wal_lag4",
+        "wal_lag8",
+        "wal_lag52",
+        "wal_roll4",
+        "wal_roll13",
+        "wal_roll52",
+        "ent_y_mean",
+        "ent_y_std",
+        "ent_count",
+        "ent_IsHoliday_rate"
+      ],
+      "entity_features": [
+        "ent_y_mean",
+        "ent_y_std",
+        "ent_count",
+        "ent_IsHoliday_rate"
+      ],
+      "ridge_alpha_selection": {
+        "best": 100.0,
+        "all": {
+          "0.1": {
+            "val": {
+              "mae": 2455.7251301490933,
+              "rmse": 4522.5027674986195,
+              "n": 61983,
+              "negative_targets": 149,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+            }
+          },
+          "1.0": {
+            "val": {
+              "mae": 2455.4578993805508,
+              "rmse": 4522.0749436740925,
+              "n": 61983,
+              "negative_targets": 149,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+            }
+          },
+          "10.0": {
+            "val": {
+              "mae": 2452.823880524385,
+              "rmse": 4517.836594577769,
+              "n": 61983,
+              "negative_targets": 149,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+            }
+          },
+          "100.0": {
+            "val": {
+              "mae": 2428.356463634371,
+              "rmse": 4478.7403309839665,
+              "n": 61983,
+              "negative_targets": 149,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+            }
+          }
+        }
+      },
+      "hgb_config_selection": {
+        "best": "hgb_deep",
+        "all": {
+          "hgb_balanced": {
+            "val": {
+              "mae": 1517.0736276526934,
+              "rmse": 3326.5861077508903,
+              "n": 61983,
+              "negative_targets": 149,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+            },
+            "fit_seconds": 7.0
+          },
+          "hgb_deep": {
+            "val": {
+              "mae": 1498.102688953694,
+              "rmse": 3303.892060051801,
+              "n": 61983,
+              "negative_targets": 149,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+            },
+            "fit_seconds": 8.9
+          },
+          "hgb_regularized": {
+            "val": {
+              "mae": 1561.9873773625143,
+              "rmse": 3432.285071742528,
+              "n": 61983,
+              "negative_targets": 149,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+            },
+            "fit_seconds": 7.1
+          }
+        }
+      },
+      "timeseries_cv": {
+        "ridge": {
+          "mae_mean": 2798.2836774082557,
+          "mae_std": 588.1870220643257,
+          "rmse_mean": 7235.0408284049245,
+          "rmse_std": 2796.9131013293504,
+          "folds": [
+            {
+              "mae": 3385.039337582188,
+              "rmse": 11178.417957421265,
+              "n": 50589,
+              "negative_targets": 71,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 71 negative target values in this split"
+            },
+            {
+              "mae": 3155.7296321782524,
+              "rmse": 6524.940146595695,
+              "n": 50589,
+              "negative_targets": 89,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 89 negative target values in this split"
+            },
+            {
+              "mae": 1843.4574140399534,
+              "rmse": 3381.2853600459835,
+              "n": 50589,
+              "negative_targets": 151,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 151 negative target values in this split"
+            },
+            {
+              "mae": 2808.9083258326295,
+              "rmse": 7855.519849556755,
+              "n": 50589,
+              "negative_targets": 98,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 98 negative target values in this split"
+            }
+          ]
+        },
+        "hgb": {
+          "mae_mean": 2144.82494841701,
+          "mae_std": 700.2963214081186,
+          "rmse_mean": 6069.730161649799,
+          "rmse_std": 3284.553439169381,
+          "folds": [
+            {
+              "mae": 3263.772909030511,
+              "rmse": 11440.088264570268,
+              "n": 50589,
+              "negative_targets": 71,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 71 negative target values in this split"
+            },
+            {
+              "mae": 1950.681316823308,
+              "rmse": 4282.838938712212,
+              "n": 50589,
+              "negative_targets": 89,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 89 negative target values in this split"
+            },
+            {
+              "mae": 1332.9289074410217,
+              "rmse": 2745.217979821235,
+              "n": 50589,
+              "negative_targets": 151,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 151 negative target values in this split"
+            },
+            {
+              "mae": 2031.9166603731999,
+              "rmse": 5810.775463495481,
+              "n": 50589,
+              "negative_targets": 98,
+              "rmsle": null,
+              "rmsle_note": "RMSLE undefined: 98 negative target values in this split"
+            }
+          ]
+        }
+      },
+      "results": {
+        "persistence": {
+          "val": {
+            "mae": 1911.1431903909138,
+            "rmse": 4385.563472216966,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1545.331443256072,
+            "rmse": 3481.3262681004717,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "seasonal_naive": {
+          "val": {
+            "mae": 1992.8027722117351,
+            "rmse": 4649.070440569929,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1722.0205651276044,
+            "rmse": 3594.8883213888935,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "ridge": {
+          "val": {
+            "mae": 2428.356463634371,
+            "rmse": 4478.7403309839665,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1929.7961654498663,
+            "rmse": 3667.081640845026,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "hgb": {
+          "val": {
+            "mae": 1498.102688953694,
+            "rmse": 3303.892060051801,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1290.2429829563546,
+            "rmse": 2732.9895574425336,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "hgb_l1": {
+          "val": {
+            "mae": 1500.8913662882107,
+            "rmse": 3417.7280453377784,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1296.4782583345325,
+            "rmse": 2772.4616226742387,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "extratrees": {
+          "val": {
+            "mae": 1692.5201813704502,
+            "rmse": 3650.243722234863,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1437.6092580977327,
+            "rmse": 2986.693023585802,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        }
+      }
+    }
+  },
+  "phase1_vs_phase2_test": {
+    "favorita": {
+      "persistence": {
+        "phase2_test": {
+          "mae": 136.7576561400964,
+          "rmse": 532.4234113475881,
+          "n": 450846,
+          "rmsle": 0.7020993220956936
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 120.33682816707167,
+            "rmse": 613.7884542778859,
+            "n": 450846,
+            "rmsle": 0.5959540028302007
+          },
+          "test": {
+            "mae": 136.7576561400964,
+            "rmse": 532.4234113475881,
+            "n": 450846,
+            "rmsle": 0.7020993220956936
+          }
+        },
+        "delta": {}
+      },
+      "seasonal_naive": {
+        "phase2_test": {
+          "mae": 104.8653261060586,
+          "rmse": 448.560786832212,
+          "n": 450846,
+          "rmsle": 0.7193365772957961
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 87.84103440527187,
+            "rmse": 563.9958387664303,
+            "n": 450846,
+            "rmsle": 0.5821731389837695
+          },
+          "test": {
+            "mae": 104.8653261060586,
+            "rmse": 448.560786832212,
+            "n": 450846,
+            "rmsle": 0.7193365772957961
+          }
+        },
+        "delta": {}
+      },
+      "ridge": {
+        "phase2_test": {
+          "mae": 102.46606860985175,
+          "rmse": 358.93153618557466,
+          "n": 450846,
+          "rmsle": 1.2597195009955482
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 86.71913607829427,
+            "rmse": 449.4803533441386,
+            "n": 450846,
+            "rmsle": 1.2461366147764024
+          },
+          "test": {
+            "mae": 103.12457133675807,
+            "rmse": 360.0762314485707,
+            "n": 450846,
+            "rmsle": 1.2565409616403878
+          }
+        },
+        "delta": {}
+      },
+      "hgb": {
+        "phase2_test": {
+          "mae": 73.43379182466296,
+          "rmse": 288.48267711043803,
+          "n": 450846,
+          "rmsle": 0.6512867655980911
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 62.626570823707894,
+            "rmse": 389.0125390348943,
+            "n": 450846,
+            "rmsle": 0.6627770339482298
+          },
+          "test": {
+            "mae": 76.35917770874975,
+            "rmse": 291.8376495104736,
+            "n": 450846,
+            "rmsle": 0.7084192331520373
+          }
+        },
+        "delta": {}
+      },
+      "hgb_l1": {
+        "phase2_test": {
+          "mae": 78.73496924128393,
+          "rmse": 343.62687418609516,
+          "n": 450846,
+          "rmsle": 0.49070468757297386
+        },
+        "phase1_test": null,
+        "delta": null
+      },
+      "extratrees": {
+        "phase2_test": {
+          "mae": 76.37145366778846,
+          "rmse": 326.2547966362793,
+          "n": 450846,
+          "rmsle": 0.5207908864625852
+        },
+        "phase1_test": null,
+        "delta": null
+      }
+    },
+    "walmart": {
+      "persistence": {
+        "phase2_test": {
+          "mae": 1545.331443256072,
+          "rmse": 3481.3262681004717,
+          "n": 64888,
+          "negative_targets": 174,
+          "rmsle": null,
+          "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 1911.1431903909138,
+            "rmse": 4385.563472216966,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1545.331443256072,
+            "rmse": 3481.3262681004717,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "delta": {}
+      },
+      "seasonal_naive": {
+        "phase2_test": {
+          "mae": 1722.0205651276044,
+          "rmse": 3594.8883213888935,
+          "n": 64888,
+          "negative_targets": 174,
+          "rmsle": null,
+          "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 1992.8027722117351,
+            "rmse": 4649.070440569929,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1722.0205651276044,
+            "rmse": 3594.8883213888935,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "delta": {}
+      },
+      "ridge": {
+        "phase2_test": {
+          "mae": 1929.7961654498663,
+          "rmse": 3667.081640845026,
+          "n": 64888,
+          "negative_targets": 174,
+          "rmsle": null,
+          "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 2335.2160044305247,
+            "rmse": 4277.116615805853,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1639.0615726659541,
+            "rmse": 3169.3258730925495,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "delta": {}
+      },
+      "hgb": {
+        "phase2_test": {
+          "mae": 1290.2429829563546,
+          "rmse": 2732.9895574425336,
+          "n": 64888,
+          "negative_targets": 174,
+          "rmsle": null,
+          "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+        },
+        "phase1_test": {
+          "val": {
+            "mae": 1563.8449360018758,
+            "rmse": 3416.3361604746506,
+            "n": 61983,
+            "negative_targets": 149,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 149 negative target values in this split"
+          },
+          "test": {
+            "mae": 1295.7302842622767,
+            "rmse": 2700.8395511187678,
+            "n": 64888,
+            "negative_targets": 174,
+            "rmsle": null,
+            "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+          }
+        },
+        "delta": {}
+      },
+      "hgb_l1": {
+        "phase2_test": {
+          "mae": 1296.4782583345325,
+          "rmse": 2772.4616226742387,
+          "n": 64888,
+          "negative_targets": 174,
+          "rmsle": null,
+          "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+        },
+        "phase1_test": null,
+        "delta": null
+      },
+      "extratrees": {
+        "phase2_test": {
+          "mae": 1437.6092580977327,
+          "rmse": 2986.693023585802,
+          "n": 64888,
+          "negative_targets": 174,
+          "rmsle": null,
+          "rmsle_note": "RMSLE undefined: 174 negative target values in this split"
+        },
+        "phase1_test": null,
+        "delta": null
+      }
+    }
+  },
+  "limitations": [
+    "No weather JSON/JSONL source exists; weather features omitted.",
+    "Stock-on-hand unavailable; no replenishment optimisation claimed.",
+    "Walmart Weekly_Sales has negative rows -> RMSLE null/n/a.",
+    "Favorita dcoilwtico is a forward/backward-filled estimate.",
+    "Favorita transactions nulls -> -1 sentinel + indicator.",
+    "Walmart MarkDown1-5 structural nulls -> 0 fill + has_markdown.",
+    "Entity stats are smoothed train/fold-train means - no leakage, but they encode average entity behaviour, not per-row demand.",
+    "HistGB/ExtraTrees trained on capped uniform subsamples (HGB 600,000, ET 200,000 rows).",
+    "High-cardinality IDs and city/state still excluded."
+  ]
+}

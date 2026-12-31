@@ -1,0 +1,109 @@
+##############################################################################
+WEEK 2 - DATA VALIDATION & PARQUET STORAGE REPORT
+Generated : 2026-12-16T21:23:58
+##############################################################################
+
+ETL decisions carried over from 02_etl_clean_transform.py:
+  - Favorita and Walmart are processed separately - never combined.
+  - Favorita oil prices: daily spine + forward-fill (documented estimate).
+  - Favorita holidays: aggregated to one row per date (6 raw types -> flags).
+  - Walmart features: 'NA' strings -> null, markdowns/CPI/unemployment -> double.
+  - No separate weather JSON/JSONL file exists - weather marked pending/optional;
+  - Walmart external features come from features.csv.
+
+==============================================================================
+DATASET: FAVORITA
+==============================================================================
+Rows after cleaning/merging : 3,000,888
+Rows before (raw train.csv) : 3,000,888
+Row count change             : +0 (OK - no rows lost or added)
+Duplicate business keys (date, store_nbr, family) : 0
+Remaining NULL counts in key columns:
+    sales                    0
+    onpromotion              0
+    transactions       245,784
+    dcoilwtico               0
+    is_holiday               0
+    city                     0
+    state                    0
+    type                     0
+    cluster                  0
+Final schema:
+    date                   DateType()
+    store_nbr              IntegerType()
+    id                     IntegerType()
+    family                 StringType()
+    sales                  DoubleType()
+    onpromotion            IntegerType()
+    city                   StringType()
+    state                  StringType()
+    type                   StringType()
+    cluster                IntegerType()
+    dcoilwtico             DoubleType()
+    is_holiday             IntegerType()
+    holiday_count          LongType()
+    is_event               IntegerType()
+    is_transferred         IntegerType()
+    transactions           IntegerType()
+    year                   IntegerType()
+    month                  IntegerType()
+    day                    IntegerType()
+    day_of_week            IntegerType()
+    is_weekend             IntegerType()
+Date range (date): 2013-01-01 -> 2017-08-15
+Wrote local Parquet : C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\favorita_clean.parquet
+Wrote HDFS Parquet  : hdfs://localhost:9000/retail_project/processed/favorita
+Read-back local rows: 3,000,888 (MATCH)
+Read-back HDFS  rows: 3,000,888 (MATCH)
+Sample rows (read back from HDFS Parquet):
+
+==============================================================================
+DATASET: WALMART
+==============================================================================
+Rows after cleaning/merging : 421,570
+Rows before (raw train.csv) : 421,570
+Row count change             : +0 (OK - no rows lost or added)
+Duplicate business keys (Store, Dept, Date) : 0
+Remaining NULL counts in key columns:
+    Weekly_Sales             0
+    Temperature              0
+    Fuel_Price               0
+    CPI                      0
+    Unemployment             0
+    MarkDown1          270,889
+    MarkDown2          310,322
+    MarkDown3          284,479
+    MarkDown4          286,603
+    MarkDown5          270,138
+    Type                     0
+    Size                     0
+Final schema:
+    Store                  IntegerType()
+    Date                   DateType()
+    Dept                   IntegerType()
+    Weekly_Sales           DoubleType()
+    IsHoliday              BooleanType()
+    Type                   StringType()
+    Size                   IntegerType()
+    Temperature            DoubleType()
+    Fuel_Price             DoubleType()
+    MarkDown1              DoubleType()
+    MarkDown2              DoubleType()
+    MarkDown3              DoubleType()
+    MarkDown4              DoubleType()
+    MarkDown5              DoubleType()
+    CPI                    DoubleType()
+    Unemployment           DoubleType()
+    year                   IntegerType()
+    month                  IntegerType()
+    week_of_year           IntegerType()
+Date range (Date): 2010-02-05 -> 2012-10-26
+Wrote local Parquet : C:\Users\AMU\Desktop\copy paste\Big Data Driven Retail Inventory and Demand Forecasting\output\walmart_clean.parquet
+Wrote HDFS Parquet  : hdfs://localhost:9000/retail_project/processed/walmart
+Read-back local rows: 421,570 (MATCH)
+Read-back HDFS  rows: 421,570 (MATCH)
+Sample rows (read back from HDFS Parquet):
+
+==============================================================================
+OVERALL: favorita=PASS | walmart=PASS
+==============================================================================

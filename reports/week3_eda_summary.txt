@@ -1,0 +1,90 @@
+
+##############################################################################
+FAVORITA - EXPLORATORY DATA ANALYSIS
+##############################################################################
+Rows loaded: 3,000,888
+Columns    : date, store_nbr, id, family, sales, onpromotion, city, state, type, cluster, dcoilwtico, is_holiday, holiday_count, is_event, is_transferred, transactions, year, month, day, day_of_week, is_weekend
+Date range : 2013-01-01 -> 2017-08-15
+
+Total sales (all stores/families/days): 1,073,644,952
+Mean daily sales : 637,556
+Median daily sales: 632,189
+  chart -> output/eda_charts/fav_01_daily_sales_trend.png
+  chart -> output/eda_charts/fav_02_monthly_sales.png
+Highest-sales month : 2016-12 (29,640,288)
+Lowest-sales month  : 2013-02 (9,658,960)
+Top 5 sales days   : 2017-04-01=1,463,084, 2017-01-02=1,402,306, 2017-06-04=1,376,512, 2016-04-18=1,345,921, 2017-05-01=1,306,699
+Bottom 5 sales days: 2013-01-01=2,512, 2014-01-01=8,602, 2017-01-01=12,083, 2015-01-01=12,774, 2016-01-01=16,433
+  chart -> output/eda_charts/fav_03_sales_by_store.png
+Best store  : 44 (62,087,553)
+Worst store : 52 (2,696,170)
+  chart -> output/eda_charts/fav_04_sales_by_family.png
+Top family    : GROCERY I (343,462,735)
+Lowest family : BOOKS (6,438)
+
+Holiday analysis (avg daily total sales):
+  Holiday days    : 155 days, avg 635,062
+  Non-holiday days: avg 637,809
+  chart -> output/eda_charts/fav_05_holiday_vs_normal.png
+
+Promotion (avg sales per store-family-day):
+  onpromotion=1 : 467.56
+  onpromotion=0 : 158.25
+  chart -> output/eda_charts/fav_06_promotion_effect.png
+  chart -> output/eda_charts/fav_07_day_of_week.png
+
+Avg sales by day of week: Sun=463, Mon=347, Tue=320, Wed=333, Thu=284, Fri=325, Sat=433
+
+Oil price vs daily sales: Pearson correlation = -0.6269 (correlation only - NOT proof of causation)
+  chart -> output/eda_charts/fav_08_oil_vs_sales.png
+Transactions vs daily sales: Pearson correlation = 0.6885 (note: transactions data covers only part of the period/stores)
+  chart -> output/eda_charts/fav_09_transactions_vs_sales.png
+  chart -> output/eda_charts/fav_10_sales_by_store_type.png
+
+Sales by store type: A=353,043,842, D=351,083,297, C=164,434,743, B=145,260,635, E=59,822,436
+
+FAVORITA DONE - 3,000,888 rows analysed.
+
+##############################################################################
+WALMART - EXPLORATORY DATA ANALYSIS
+##############################################################################
+Rows loaded: 421,570
+Columns    : Store, Date, Dept, Weekly_Sales, IsHoliday, Type, Size, Temperature, Fuel_Price, MarkDown1, MarkDown2, MarkDown3, MarkDown4, MarkDown5, CPI, Unemployment, year, month, week_of_year
+Date range : 2010-02-05 -> 2012-10-26
+
+Total weekly sales (all stores/depts): 6,737,218,987
+  chart -> output/eda_charts/wal_01_weekly_sales_trend.png
+  chart -> output/eda_charts/wal_02_monthly_sales.png
+Highest-sales month : 2010-12 (288,760,533)
+Lowest-sales month  : 2011-01 (163,703,967)
+Top 5 weeks   : 2010-12-24=80,931,416, 2011-12-23=76,998,241, 2011-11-25=66,593,605, 2010-11-26=65,821,003, 2010-12-17=61,820,800
+Bottom 5 weeks: 2011-01-28=39,599,853, 2012-01-27=39,834,975, 2010-12-31=40,432,519, 2011-01-21=40,654,648, 2011-01-14=40,673,678
+  chart -> output/eda_charts/wal_03_sales_by_store.png
+Best store  : 20 (301,397,792)
+Worst store : 33 (37,160,222)
+  chart -> output/eda_charts/wal_04_sales_by_dept.png
+Top department    : Dept 92 (483,943,342)
+Lowest department : Dept 47 (-4,963)
+
+Holiday analysis (avg weekly total sales):
+  Holiday weeks    : 10 weeks, avg 50,529,955
+  Non-holiday weeks: avg 46,856,537
+  chart -> output/eda_charts/wal_05_holiday_vs_normal.png
+
+Markdown weeks (any MarkDown > 0):
+  With markdown    : 51 weeks, avg 48,033,682
+  Without markdown : avg 46,603,274
+  chart -> output/eda_charts/wal_06_markdown_effect.png
+
+Correlation of weekly total sales with external features (Pearson - correlation only, NOT causation):
+  temp  : -0.1586
+  fuel  : -0.0564
+  cpi   : +0.0270
+  unemp : +0.0034
+  chart -> output/eda_charts/wal_07_external_correlations.png
+  chart -> output/eda_charts/wal_08_sales_by_markdown_level.png
+Markdown-positive weeks analysed: 51
+Avg weekly sales by markdown quartile (markdown weeks only): Q1(low)=48,391,809, Q2=46,622,630, Q3=48,198,287, Q4(high)=48,934,663
+  chart -> output/eda_charts/wal_09_weekly_seasonality.png
+
+WALMART DONE - 421,570 rows analysed.

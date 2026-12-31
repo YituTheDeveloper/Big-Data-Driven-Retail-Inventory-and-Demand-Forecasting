@@ -1,0 +1,83 @@
+Week 4 - Machine Learning Model Phase 1 - Summary Report
+========================================================================
+Week 4 - ML Model Phase 1
+Run timestamp: 2026-12-30 05:02:33.274493
+Versions: {"python": "3.13.3", "pandas": "2.2.3", "numpy": "2.2.5", "scikit-learn": "1.6.1", "matplotlib": "3.10.1", "joblib": "1.5.0"}
+Inputs: output/favorita_clean.parquet, output/walmart_clean.parquet (local parquet; no HDFS)
+NOTE: no semi-structured weather JSON/JSONL file exists for Favorita; weather features/comparisons intentionally omitted (not fabricated).
+NOTE: stock-on-hand is not available in either dataset; inventory constraints are out of scope for Phase 1.
+========================================================================
+FAVORITA (daily) - loading & feature engineering
+========================================================================
+loaded 3,000,888 rows, 1684 unique dates
+
+########################################################################
+FAVORITA PIPELINE
+########################################################################
+  train: 2,099,196 rows | 2013-01-01 -> 2016-03-26
+  val  :   450,846 rows | 2016-03-27 -> 2016-12-04
+  test :   450,846 rows | 2016-12-05 -> 2017-08-15
+  split meta: {"n_unique_dates": 1684, "train_end": "2016-03-26", "val_end": "2016-12-04", "test_start": "2016-12-05", "test_end": "2017-08-15", "method": "chronological unique-date quantiles 70/15/15, no shuffling"}
+  rows dropped for NaN features (series warm-up): 49,896 (1.66%)
+    usable train: 2,049,300 rows
+    usable val  :   450,846 rows
+    usable test :   450,846 rows
+
+  Baselines (computed on val/test):
+    persistence     val : MAE=      120.34 RMSE=      613.79 RMSLE=0.5959540028302007
+    persistence     test: MAE=      136.76 RMSE=      532.42 RMSLE=0.7020993220956936
+    seasonal_naive  val : MAE=       87.84 RMSE=      564.00 RMSLE=0.5821731389837695
+    seasonal_naive  test: MAE=      104.87 RMSE=      448.56 RMSLE=0.7193365772957961
+
+  Training Ridge on 2,049,300 train rows x 19 features
+    fit in 5.5s
+  Training HistGradientBoosting on SUBSAMPLE of 300,000/2,049,300 train rows (uniform random, seed=42; cap=300,000)
+    fit in 7.2s (n_iter=200)
+
+  Model evaluation:
+    ridge  val : MAE=       86.72 RMSE=      449.48 RMSLE=1.2461366147764024
+    ridge  test: MAE=      103.12 RMSE=      360.08 RMSLE=1.2565409616403878
+    hgb    val : MAE=       62.63 RMSE=      389.01 RMSLE=0.6627770339482298
+    hgb    test: MAE=       76.36 RMSE=      291.84 RMSLE=0.7084192331520373
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\favorita_ridge.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\favorita_hgb.joblib
+========================================================================
+WALMART (weekly) - loading & feature engineering
+========================================================================
+loaded 421,570 rows, 143 unique dates
+
+########################################################################
+WALMART PIPELINE
+########################################################################
+  train:   294,132 rows | 2010-02-05 -> 2011-12-30
+  val  :    62,357 rows | 2012-01-06 -> 2012-05-25
+  test :    65,081 rows | 2012-06-01 -> 2012-10-26
+  split meta: {"n_unique_dates": 143, "train_end": "2011-12-30", "val_end": "2012-05-25", "test_start": "2012-06-01", "test_end": "2012-10-26", "method": "chronological unique-date quantiles 70/15/15, no shuffling"}
+  rows dropped for NaN features (series warm-up): 41,750 (9.90%)
+    usable train:   252,949 rows
+    usable val  :    61,983 rows
+    usable test :    64,888 rows
+
+  Baselines (computed on val/test):
+    persistence     val : MAE=    1,911.14 RMSE=    4,385.56 RMSLE=None
+    persistence     test: MAE=    1,545.33 RMSE=    3,481.33 RMSLE=None
+    seasonal_naive  val : MAE=    1,992.80 RMSE=    4,649.07 RMSLE=None
+    seasonal_naive  test: MAE=    1,722.02 RMSE=    3,594.89 RMSLE=None
+
+  Training Ridge on 252,949 train rows x 22 features
+    fit in 1.1s
+  Training HistGradientBoosting on all 252,949 train rows
+    fit in 8.6s (n_iter=200)
+
+  Model evaluation:
+    ridge  val : MAE=    2,335.22 RMSE=    4,277.12 RMSLE=None
+    ridge  test: MAE=    1,639.06 RMSE=    3,169.33 RMSLE=None
+    hgb    val : MAE=    1,563.84 RMSE=    3,416.34 RMSLE=None
+    hgb    test: MAE=    1,295.73 RMSE=    2,700.84 RMSLE=None
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\walmart_ridge.joblib
+  saved C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\models\walmart_hgb.joblib
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts\favorita_actual_vs_pred.png
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts\favorita_model_comparison.png
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts\walmart_actual_vs_pred.png
+  chart: C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\output\ml_charts\walmart_model_comparison.png
+wrote C:\Users\USER\Desktop\5th year 1st semester\Big data and business intelligence\Big Data Driven Retail Inventory and Demand Forecasting\reports\week4_metrics.json
